@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
+/*
+  moonchild design tokens — 이별이 제일 아플 때(새벽 4시)를 안아주는 방.
+  다크 온리 MVP. 라이트모드는 v2.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink-night: #060810;
+  --paper-dim: #10131f;
+  --lamplight: #e8b26d;
+  --moon-grey: #8890a4;
+  --text-soft: #e5e3dc;
+  --ember: #c96f5e;
+
+  --background: var(--ink-night);
+  --foreground: var(--text-soft);
 }
 
 @theme inline {
+  --color-ink-night: var(--ink-night);
+  --color-paper-dim: var(--paper-dim);
+  --color-lamplight: var(--lamplight);
+  --color-moon-grey: var(--moon-grey);
+  --color-text-soft: var(--text-soft);
+  --color-ember: var(--ember);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-pretendard);
+  --font-serif: var(--font-maruburi);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-headline {
+  font-family: var(--font-serif), serif;
+  letter-spacing: -0.01em;
 }
