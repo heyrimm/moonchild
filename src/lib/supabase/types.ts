@@ -161,6 +161,8 @@ export type Database = {
           created_at: string;
         };
         Insert: {
+          // KST 날짜를 명시적으로 넣는다 — DB 기본값 current_date는 UTC 기준
+          read_date?: string;
           year_pillar: string;
           month_pillar: string;
           day_pillar: string;
@@ -200,6 +202,8 @@ export type Database = {
           created_at: string;
         };
         Insert: {
+          // KST 날짜를 명시적으로 넣는다 — DB 기본값 current_date는 UTC 기준
+          draw_date?: string;
           card_id: string;
           card_name: string;
           orientation: "upright" | "reversed";

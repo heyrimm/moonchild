@@ -20,8 +20,8 @@ export const copy = {
   boardIntro: {
     grief_fresh: "여기선 조언하지 않아. 그냥 들어. — 공감만 남길 수 있는 방",
     contact_urge: "참고 있는 사람들끼리 모였어. 오늘 하루만 견뎌보자.",
-    travel_consider: "여기선 여행을 정면으로 이야기해. '아직이야'라는 말은 이 방엔 없어.",
-    recovery_progress: "앞으로 가기로 한 사람들의 방. 돌아가자는 말은 듣지 않아.",
+    travel_consider: "여기선 재회를 전제로 이야기해. '잊어'라는 말은 이 방엔 없어.",
+    recovery_progress: "잊기로 한 사람들의 방. 되돌리자는 말은 두고 들어와.",
     almost_there: "먼저 지나간 사람들의 기록. 다시 올 사람을 위해 남겨줘.",
     untold_story: "밖에서는 할 수 없는 이야기를 여기 두고 가. 이 방은 검색되지 않아.",
     silent_diary: "아무도 대답하지 않아. 그래서 몇 번이고 써도 돼.",
@@ -51,6 +51,7 @@ export const copy = {
     empty: "아직 아무 말도 안 했어. 뭐든 편하게 시작해도 돼.",
     placeholder: "무슨 생각 하고 있어?",
     send: "보내기",
+    dailyLimitReached: "오늘은 여기까지 하자. 달도 쉬어야 하니까. 내일 다시 이야기해.",
   },
 
   counselor: {

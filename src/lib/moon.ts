@@ -4,6 +4,8 @@
 // 실사 위상 사진 5장(NASA, public domain / CC BY 2.0)을 D+n 구간별로 그대로
 // 보여준다 — 사진 위에 다크서클을 얹어 위상을 흉내 내지 않는다.
 
+import { todayKST } from "@/lib/date";
+
 const FULL_MOON_AT_DAY = 60;
 
 const PHASES = [
@@ -23,8 +25,11 @@ export function formatDDay(dDay: number) {
 }
 
 export function daysSince(dateStr: string) {
-  const start = new Date(`${dateStr}T00:00:00`);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return Math.floor((today.getTime() - start.getTime()) / 86_400_000);
+  const toUTCMidnight = (s: string) => {
+    const [y, m, d] = s.split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  return Math.floor(
+    (toUTCMidnight(todayKST()) - toUTCMidnight(dateStr)) / 86_400_000,
+  );
 }

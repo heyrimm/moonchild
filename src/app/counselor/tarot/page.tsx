@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireBreakup } from "@/lib/auth";
 import { daysSince, formatDDay } from "@/lib/moon";
+import { todayKST } from "@/lib/date";
 import { copy } from "@/lib/copy";
 import { TAROT_CATEGORIES } from "@/lib/tarot/cards";
 import { TopBar } from "@/components/TopBar";
@@ -9,7 +10,7 @@ import { DrawForm } from "./DrawForm";
 export default async function CounselorPage() {
   const { supabase, breakup } = await requireBreakup();
   const dDay = daysSince(breakup.breakup_date);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayKST();
 
   const { data: todayDraw } = await supabase
     .from("tarot_draws")

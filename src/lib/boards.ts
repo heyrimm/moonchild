@@ -31,8 +31,8 @@ export const BOARDS: BoardMeta[] = [
   },
   {
     slug: "travel_consider",
-    name: "여행 갈까, 말까",
-    audience: "여행을 진지하게 고려 중",
+    name: "재회 고민방",
+    audience: "재회를 진지하게 고려 중",
     rule: copy.boardIntro.travel_consider,
     commentsEnabled: true,
     moonImage: "/moon/first-quarter.webp",
@@ -40,7 +40,7 @@ export const BOARDS: BoardMeta[] = [
   {
     slug: "recovery_progress",
     name: "나아가는 중",
-    audience: "앞으로 나아가는 방향으로 결심함",
+    audience: "잊는 방향으로 결심함",
     rule: copy.boardIntro.recovery_progress,
     commentsEnabled: true,
     moonImage: "/moon/waxing-gibbous.webp",
@@ -56,7 +56,7 @@ export const BOARDS: BoardMeta[] = [
   {
     slug: "untold_story",
     name: "말 못 한 이야기",
-    audience: "특수 케이스 전용 (상대가 알려진 사람, 파트너 있는 중 등)",
+    audience: "특수 케이스 전용 (상대가 알려진 사람, 현연애 중 전남친 생각 등)",
     rule: copy.boardIntro.untold_story,
     commentsEnabled: true,
     moonImage: "/moon/new.webp",

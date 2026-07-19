@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { requireBreakup, requireUser } from "@/lib/auth";
 import { daysSince } from "@/lib/moon";
+import { todayKST } from "@/lib/date";
 import { calculateSaju } from "@/lib/saju/calculate";
 import { interpretSaju } from "@/lib/saju/interpret";
 
@@ -46,7 +47,7 @@ export async function readSaju(
   const situation = String(formData.get("situation") ?? "").trim();
 
   const { supabase, breakup } = await requireBreakup();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayKST();
 
   const { data: existing } = await supabase
     .from("saju_reads")
@@ -81,7 +82,9 @@ export async function readSaju(
     return { status: "error", message: "달이 지금 대답을 못 해. 잠시 후 다시 시도해 줘." };
   }
 
+  // read_date를 명시해서 DB 기본값(current_date, UTC)이 쓰이지 않게 한다.
   const { error } = await supabase.from("saju_reads").insert({
+    read_date: today,
     year_pillar: palja.year,
     month_pillar: palja.month,
     day_pillar: palja.day,

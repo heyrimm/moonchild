@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireBreakup } from "@/lib/auth";
 import { daysSince, formatDDay } from "@/lib/moon";
+import { todayKST } from "@/lib/date";
 import { calculateSaju } from "@/lib/saju/calculate";
 import { copy } from "@/lib/copy";
 import { TopBar } from "@/components/TopBar";
@@ -16,7 +17,7 @@ export default async function SajuPage() {
     .select("birth_date, birth_time, calendar_type")
     .maybeSingle();
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayKST();
   const { data: todayRead } = birthInfo
     ? await supabase
         .from("saju_reads")

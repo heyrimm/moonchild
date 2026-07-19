@@ -78,7 +78,7 @@ create trigger breakups_set_updated_at
 create type public.board_slug as enum (
   'grief_fresh',        -- 갓 이별 (D+30 이내)
   'contact_urge',       -- 연락 참는 중
-  'travel_consider',    -- 여행 고민방
+  'travel_consider',    -- 재회 고민방 (slug는 역사적 이유로 유지)
   'recovery_progress',  -- 극복 진행 중
   'almost_there',       -- 거의 다 왔다
   'untold_story',       -- 말 못 한 이야기 (특수 케이스 전용)
