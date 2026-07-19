@@ -52,10 +52,10 @@ export async function sendMessage(
   const { data: history } = await supabase
     .from("chat_messages")
     .select("role, content")
-    .order("created_at", { ascending: true })
+    .order("created_at", { ascending: false })
     .limit(40);
 
-  const messages = (history ?? []).map((m) => ({
+  const messages = (history ?? []).reverse().map((m) => ({
     role: m.role,
     content: m.content,
   }));

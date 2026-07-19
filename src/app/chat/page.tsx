@@ -12,8 +12,10 @@ export default async function ChatPage() {
   const { data: messages } = await supabase
     .from("chat_messages")
     .select("id, role, content, created_at")
-    .order("created_at", { ascending: true })
+    .order("created_at", { ascending: false })
     .limit(100);
+
+  const chronologicalMessages = messages?.reverse();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -29,12 +31,12 @@ export default async function ChatPage() {
         </p>
 
         <div className="flex flex-1 flex-col gap-3 overflow-y-auto rounded-xl bg-paper-dim/30 p-4">
-          {!messages?.length && (
+          {!chronologicalMessages?.length && (
             <p className="py-10 text-center text-sm text-moon-grey">
               {copy.chat.empty}
             </p>
           )}
-          {messages?.map((m) => (
+          {chronologicalMessages?.map((m) => (
             <div
               key={m.id}
               className={
