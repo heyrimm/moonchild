@@ -35,6 +35,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  /* 한글은 단어 안에서 끊지 않고 띄어쓰기에서만 줄바꿈한다("커뮤니티"가
+     "커뮤니/티"로 갈리는 것 방지). 긴 이메일·URL만 예외적으로 끊어 넘침 방지. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 h1,

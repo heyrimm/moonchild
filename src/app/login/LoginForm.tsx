@@ -13,8 +13,8 @@ export function LoginForm() {
 
   if (state.status === "sent") {
     return (
-      <p className="text-sm text-text-soft">
-        메일함을 확인해 주세요. 로그인 링크를 보냈어요.
+      <p className="text-balance text-sm text-text-soft">
+        메일함을 확인해 봐. 로그인 링크를 보냈어.
       </p>
     );
   }

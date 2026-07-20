@@ -9,13 +9,13 @@ export default function LoginPage() {
           <MoonDisc dDay={20} size={56} />
         </div>
         <h1 className="font-headline text-2xl text-text-soft">moonchild</h1>
-        <p className="mt-2 text-sm text-moon-grey">
+        <p className="mt-2 text-balance text-sm text-moon-grey">
           같은 시차에 있는 사람들끼리만 통하는, 이별 전용 익명 커뮤니티.
         </p>
       </div>
       <LoginForm />
-      <p className="text-center text-xs text-moon-grey">
-        비밀번호는 없어요. 이메일로 온 링크만 누르면 로그인돼요.
+      <p className="text-balance text-center text-xs text-moon-grey">
+        비밀번호는 없어. 이메일로 온 링크만 누르면 들어와져.
       </p>
     </main>
   );
