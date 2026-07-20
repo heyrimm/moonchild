@@ -10,6 +10,12 @@ export function TopBar({ dDay }: { dDay: number }) {
       </Link>
       <div className="flex items-center gap-3">
         <span className="text-xs text-moon-grey">{formatDDay(dDay)}</span>
+        <Link
+          href="/settings"
+          className="text-xs text-moon-grey underline decoration-dotted underline-offset-4 hover:text-text-soft"
+        >
+          설정
+        </Link>
         <form action={signOut}>
           <button
             type="submit"

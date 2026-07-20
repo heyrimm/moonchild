@@ -15,14 +15,18 @@ export function MoonDisc({
   const alt = `${formatDDay(dDay)}, ${phase.label}`;
 
   return (
-    <Image
-      src={`/moon/phases/${String(frame).padStart(3, "0")}.webp`}
-      width={size}
-      height={size}
-      alt={alt}
-      preload={size >= 200}
-      className="shrink-0 overflow-hidden rounded-full"
+    <div
+      className="relative shrink-0 overflow-hidden rounded-full"
       style={{ width: size, height: size }}
-    />
+    >
+      <Image
+        src={`/moon/phases/${String(frame).padStart(3, "0")}.webp`}
+        fill
+        sizes={`${size}px`}
+        alt={alt}
+        preload={size >= 200}
+        className="object-cover scale-[1.16]"
+      />
+    </div>
   );
 }

@@ -75,6 +75,16 @@ export const copy = {
     blockedContent: "다른 사람을 특정할 수 있는 내용이라 가려뒀어.",
   },
 
+  settings: {
+    hero: "달의 속도",
+    intro: "얼마나 걸릴 것 같은지 다시 정해도 돼. 달이 그 속도에 맞춰 다시 차.",
+    recoveryLabel: "이 마음, 얼마나 걸릴 것 같아?",
+    recoverySub: "비워두면 기본 속도로 돌아가. 정답은 없어.",
+    submit: "다시 맞출게",
+    saved: "달의 속도를 다시 맞췄어.",
+    error: "저장하지 못했어. 다시 시도해 줘.",
+  },
+
   misc: {
     notFound: "이 방은 없는 방이야. 돌아가자.",
     loading: "달 뜨는 중",

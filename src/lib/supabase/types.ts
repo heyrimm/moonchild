@@ -28,6 +28,7 @@ export type Database = {
       breakups: {
         Row: {
           id: string;
+          user_id: string;
           breakup_date: string;
           expected_recovery_days: number | null;
           created_at: string;
