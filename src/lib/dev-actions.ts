@@ -19,14 +19,16 @@ export async function devLogin() {
   assertDev();
   const email = process.env.DEV_LOGIN_EMAIL;
   const password = process.env.DEV_LOGIN_PASSWORD;
+  // env 미설정·로그인 실패는 던지지 않고(빨간 오버레이 방지) 로그인 화면에
+  // 부드러운 안내로 돌려보낸다 — dev 편의 기능이므로.
   if (!email || !password) {
-    throw new Error(
-      "DEV_LOGIN_EMAIL / DEV_LOGIN_PASSWORD를 .env.local에 넣고, Supabase에 그 이메일+비번 유저를 먼저 만들어 줘.",
-    );
+    redirect("/login?dev=setup");
   }
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) throw new Error(`dev 로그인 실패: ${error.message}`);
+  if (error) {
+    redirect("/login?dev=failed");
+  }
   redirect("/");
 }
 
