@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireBreakup } from "@/lib/auth";
 import { BOARD_MAP } from "@/lib/boards";
 import { daysSince, formatDDay } from "@/lib/moon";
+import { copy } from "@/lib/copy";
 import type { BoardSlug } from "@/lib/supabase/types";
 import { TopBar } from "@/components/TopBar";
 import { SafetyFooter } from "@/components/SafetyFooter";
@@ -22,7 +23,7 @@ export default async function BoardPage({
 
   const { data: posts } = await supabase
     .from("posts")
-    .select("id, title, content, d_day, created_at")
+    .select("id, title, content, d_day, created_at, is_blinded")
     .eq("board", board.slug)
     .order("created_at", { ascending: false });
 
@@ -93,7 +94,9 @@ export default async function BoardPage({
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="truncate text-sm text-text-soft">
-                      {post.title || post.content.slice(0, 40)}
+                      {post.is_blinded
+                        ? copy.safety.blockedContent
+                        : post.title || post.content.slice(0, 40)}
                     </span>
                     <span className="shrink-0 text-xs text-moon-grey">
                       {formatDDay(post.d_day)}

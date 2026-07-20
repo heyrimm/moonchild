@@ -12,7 +12,7 @@ export async function signInWithMagicLink(
   const email = String(formData.get("email") ?? "").trim();
 
   if (!email || !email.includes("@")) {
-    return { status: "error", message: "이메일 주소를 확인해 주세요." };
+    return { status: "error", message: "이메일 주소를 확인해 줘." };
   }
 
   const supabase = await createClient();
@@ -29,7 +29,7 @@ export async function signInWithMagicLink(
   if (error) {
     return {
       status: "error",
-      message: "로그인 링크를 보내지 못했어요. 잠시 후 다시 시도해 주세요.",
+      message: "로그인 링크를 보내지 못했어. 잠시 후 다시 시도해 줘.",
     };
   }
 

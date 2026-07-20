@@ -12,7 +12,7 @@ export async function addComment(
 ): Promise<CommentState> {
   const content = String(formData.get("content") ?? "").trim();
   if (!content) {
-    return { status: "error", message: "내용을 입력해 주세요." };
+    return { status: "error", message: "내용을 입력해 줘." };
   }
 
   const { supabase } = await requireUser();
@@ -23,7 +23,7 @@ export async function addComment(
   if (error) {
     return {
       status: "error",
-      message: "댓글을 올리지 못했어요. 이 방은 댓글이 막혀 있을 수 있어요.",
+      message: "댓글을 올리지 못했어. 이 방은 댓글이 막혀 있을 수 있어.",
     };
   }
 

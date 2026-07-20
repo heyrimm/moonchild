@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireBreakup } from "@/lib/auth";
 import { BOARD_MAP } from "@/lib/boards";
 import { daysSince, formatDDay } from "@/lib/moon";
+import { copy } from "@/lib/copy";
 import { TopBar } from "@/components/TopBar";
 import { SafetyFooter } from "@/components/SafetyFooter";
 import { CommentForm } from "./CommentForm";
@@ -20,7 +21,7 @@ export default async function PostPage({
 
   const { data: post } = await supabase
     .from("posts")
-    .select("id, board, title, content, d_day, created_at")
+    .select("id, board, title, content, d_day, created_at, is_blinded")
     .eq("id", id)
     .maybeSingle();
 
@@ -32,7 +33,7 @@ export default async function PostPage({
     await Promise.all([
       supabase
         .from("comments")
-        .select("id, anon_name, content, created_at")
+        .select("id, anon_name, content, created_at, is_blinded")
         .eq("post_id", post.id)
         .order("created_at", { ascending: true }),
       supabase.rpc("reaction_count", { target_post: post.id }),
@@ -58,14 +59,22 @@ export default async function PostPage({
               {formatDDay(post.d_day)}
             </span>
           </div>
-          {post.title && (
-            <h1 className="mb-2 font-headline text-lg text-text-soft">
-              {post.title}
-            </h1>
+          {post.is_blinded ? (
+            <p className="text-sm leading-relaxed text-moon-grey">
+              {copy.safety.blockedContent}
+            </p>
+          ) : (
+            <>
+              {post.title && (
+                <h1 className="mb-2 font-headline text-lg text-text-soft">
+                  {post.title}
+                </h1>
+              )}
+              <p className="whitespace-pre-wrap text-sm leading-relaxed text-text-soft">
+                {post.content}
+              </p>
+            </>
           )}
-          <p className="whitespace-pre-wrap text-sm leading-relaxed text-text-soft">
-            {post.content}
-          </p>
 
           <div className="mt-4 flex items-center justify-between">
             <ReactionButton
@@ -96,7 +105,9 @@ export default async function PostPage({
                       <ReportButton target={{ commentId: comment.id }} />
                     </div>
                     <p className="whitespace-pre-wrap text-sm text-text-soft">
-                      {comment.content}
+                      {comment.is_blinded
+                        ? copy.safety.blockedContent
+                        : comment.content}
                     </p>
                   </li>
                 ))}

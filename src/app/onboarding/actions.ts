@@ -12,11 +12,11 @@ export async function registerBreakupDate(
   const breakupDate = String(formData.get("breakup_date") ?? "");
 
   if (!breakupDate) {
-    return { status: "error", message: "날짜를 선택해 주세요." };
+    return { status: "error", message: "날짜를 선택해 줘." };
   }
 
   if (new Date(breakupDate) > new Date()) {
-    return { status: "error", message: "아직 오지 않은 날짜예요." };
+    return { status: "error", message: "아직 오지 않은 날짜야." };
   }
 
   const { supabase } = await requireUser();
@@ -27,7 +27,7 @@ export async function registerBreakupDate(
 
   if (error) {
     console.error("registerBreakupDate failed:", error);
-    return { status: "error", message: "저장하지 못했어요. 다시 시도해 주세요." };
+    return { status: "error", message: "저장하지 못했어. 다시 시도해 줘." };
   }
 
   redirect("/");

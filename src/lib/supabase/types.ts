@@ -49,6 +49,7 @@ export type Database = {
           content: string;
           d_day: number;
           created_at: string;
+          is_blinded: boolean;
         };
         Insert: {
           board: BoardSlug;
@@ -69,6 +70,7 @@ export type Database = {
           anon_name: string;
           content: string;
           created_at: string;
+          is_blinded: boolean;
         };
         Insert: {
           post_id: string;

@@ -117,8 +117,8 @@ DAU·MAU가 아니라 "방이 살아 있는가"로 잰다:
 |---|---|---|---|---|
 | 1 | **chat 히스토리가 오래된 순 40개** — `order(ascending).limit(40)`은 대화가 40개를 넘으면 Claude에게 최신 대화 대신 옛날 대화를 보냄. 페이지 표시(`limit 100`)도 동일 문제 | `chat/actions.ts:39-43`, `chat/page.tsx:12-16` | 상 — 오래 쓴 사용자일수록 AI가 맥락을 잃음 | 30분 (descending + limit 후 reverse) |
 | 2 | **스트릭·글 d_day가 여전히 UTC** — `log_contact_resist`, `today_resist_count`, `assign_post_dday`가 DB `current_date`(UTC) 사용. KST 자정~09시에 스트릭이 어제로 기록되고 d_day가 하루 어긋남 | `0001_init.sql:329-375, 134-157` | 중 — 새벽 서비스인데 새벽에 날짜가 틀림 | 반나절 (마이그레이션: `(now() at time zone 'Asia/Seoul')::date`) |
-| 3 | **신고 처리 수단 없음** — reports 테이블에 쌓이기만 하고 블라인드 기능·운영자 화면이 없음. `blockedContent` 카피만 존재 | `post/[id]/actions.ts:46-54` | 상 — 출시하면 악성 글을 내릴 방법이 없음 | 반나절 |
-| 4 | **존댓말 에러 메시지** — 서버 액션 에러 문구가 "~해 주세요"로 톤 원칙(반말) 위반. copy.ts를 안 거치고 하드코딩됨 | `board/[slug]/new/actions.ts`, `post/[id]/actions.ts`, `login/actions.ts`, `onboarding/actions.ts` | 하 — 기능엔 문제없으나 정체성 흠집 | 1시간 |
+| 3 | ~~**신고 처리 수단 없음**~~ — **해결됨 (0007_report_blinding.sql).** posts/comments에 `is_blinded` 추가, authenticated는 SELECT만 가능(UPDATE grant 없음 — 서비스 역할 전용). 목록/게시글 페이지가 블라인드 시 `copy.safety.blockedContent`로 치환. 운영자 화면은 여전히 없음 — SQL Editor로 처리(아래 4장 운영 루틴 참고) | `0007_report_blinding.sql`, `board/[slug]/page.tsx`, `post/[id]/page.tsx` | 상 → 해결 | 반나절 |
+| 4 | ~~**존댓말 에러 메시지**~~ — **해결됨.** 4개 파일의 에러 문구를 반말로 통일 | `board/[slug]/new/actions.ts`, `post/[id]/actions.ts`, `login/actions.ts`, `onboarding/actions.ts` | 하 → 해결 | 1시간 |
 | 5 | **하드코딩 카피 산재** — 빈 게시판 문구, 글쓰기 placeholder/버튼, 댓글 불가 안내 등이 copy.ts 밖에 있고 지침 문서와 어긋남 | `board/[slug]/page.tsx:107`, `NewPostForm.tsx:23,30,55` 등 | 하 | 1~2시간 |
 | 6 | **위기 키워드 감지가 글쓰기에만** — chat 입력과 댓글에는 109 배너 트리거 없음. chat이 가장 위기 신호가 나올 곳인데(시스템 프롬프트 의존뿐) | `ChatInput.tsx`, `CommentForm.tsx` | 중 | 2시간 |
 | 7 | **로깅·모니터링 전무** — console.error 1곳. Claude API 실패·DB 에러가 조용히 삼켜짐. 뭐가 안 되는지 사용자가 말해줘야 앎 | 전역 (`catch {}` 패턴 다수) | 중 — 1인 운영에선 에러 가시성이 곧 운영 시간 | 2시간 (Vercel 로그 + console.error 추가부터) |
@@ -135,8 +135,8 @@ DAU·MAU가 아니라 "방이 살아 있는가"로 잰다:
 
 ### 이번 주에 할 일
 - [x] #1 수정: chat 조회를 최신순으로
-- [ ] #2 마이그레이션 0007 작성: DB 날짜 함수 KST화
-- [ ] #3 블라인드 컬럼 + 신고 목록 조회 SQL 준비
+- [ ] #2 마이그레이션 작성: DB 날짜 함수(streak, d_day) KST화 — 다음 마이그레이션 번호(0008)
+- [x] #3 블라인드 컬럼(0007) + 신고 목록 조회 SQL 준비 (아래 운영 루틴 참고)
 
 ---
 
@@ -167,8 +167,26 @@ DAU·MAU가 아니라 "방이 살아 있는가"로 잰다:
 
 ### 운영 최소화 — 하루 10분 루틴
 
-1. (3분) Supabase에서 신고 확인: `select * from reports where status='pending'`
-   → 블라인드 또는 기각, status 갱신
+1. (3분) Supabase SQL Editor(서비스 역할)에서 신고 확인 및 처리:
+
+   ```sql
+   -- 미해결 신고 확인
+   select id, reason, status, created_at, post_id, comment_id
+   from reports
+   where status = 'pending'
+   order by created_at asc;
+
+   -- 사람을 특정하거나 조롱·영업(재회업체 등) 목적이면 블라인드 (방향이 다른
+   -- 조언은 내리지 않는다 — 방향 중립은 운영에도 적용)
+   update posts set is_blinded = true where id = '<post_id>';
+   update comments set is_blinded = true where id = '<comment_id>';
+   update reports set status = 'resolved'
+     where (post_id = '<post_id>' or comment_id = '<comment_id>') and status = 'pending';
+
+   -- 내리지 않기로 했으면
+   update reports set status = 'dismissed' where id = '<report_id>';
+   ```
+
 2. (3분) 전날 새 글 훑기 — 위기 신호 글에는 개입하지 않되, 109 배너가 제대로 노출됐는지만 확인
 3. (2분) Vercel 로그에서 에러 유무 확인
 4. (2분) 필요하면 방 하나에 짧은 글 하나 (시딩 유지)
