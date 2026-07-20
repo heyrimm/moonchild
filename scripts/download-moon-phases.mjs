@@ -57,6 +57,10 @@ for (let start = 0; start < selections.length; start += concurrency) {
       const image = Buffer.from(await imageResponse.arrayBuffer());
       const outputName = `${String(selection.progress).padStart(3, "0")}.webp`;
       await sharp(image)
+        // NASA's square frame has ~26 px of black padding around the lunar
+        // disc. Crop it before resizing so it does not read as a black ring.
+        .extract({ left: 26, top: 26, width: 678, height: 678 })
+        .resize(730, 730)
         .webp({ quality: 84, smartSubsample: true })
         .toFile(path.join(outputDirectory, outputName));
     }),
@@ -78,4 +82,3 @@ await fs.writeFile(
     2,
   )}\n`,
 );
-
