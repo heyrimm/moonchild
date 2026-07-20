@@ -1,0 +1,614 @@
+{
+  "source": "NASA Scientific Visualization Studio",
+  "sourcePage": "https://svs.gsfc.nasa.gov/5587/",
+  "sourceMetadata": "https://svs.gsfc.nasa.gov/vis/a000000/a005500/a005587/mooninfo_2026.json",
+  "generatedAt": "2026-07-20T16:07:00.324Z",
+  "frames": [
+    {
+      "progress": 0,
+      "sourceFrame": 1142,
+      "sourceTime": "17 Feb 2026 13:00 UT",
+      "illumination": 0.01
+    },
+    {
+      "progress": 1,
+      "sourceFrame": 1163,
+      "sourceTime": "18 Feb 2026 10:00 UT",
+      "illumination": 0.96
+    },
+    {
+      "progress": 2,
+      "sourceFrame": 1173,
+      "sourceTime": "18 Feb 2026 20:00 UT",
+      "illumination": 2.05
+    },
+    {
+      "progress": 3,
+      "sourceFrame": 1180,
+      "sourceTime": "19 Feb 2026 03:00 UT",
+      "illumination": 3.06
+    },
+    {
+      "progress": 4,
+      "sourceFrame": 1186,
+      "sourceTime": "19 Feb 2026 09:00 UT",
+      "illumination": 4.08
+    },
+    {
+      "progress": 5,
+      "sourceFrame": 1191,
+      "sourceTime": "19 Feb 2026 14:00 UT",
+      "illumination": 5.04
+    },
+    {
+      "progress": 6,
+      "sourceFrame": 1195,
+      "sourceTime": "19 Feb 2026 18:00 UT",
+      "illumination": 5.89
+    },
+    {
+      "progress": 7,
+      "sourceFrame": 1200,
+      "sourceTime": "19 Feb 2026 23:00 UT",
+      "illumination": 7.03
+    },
+    {
+      "progress": 8,
+      "sourceFrame": 1204,
+      "sourceTime": "20 Feb 2026 03:00 UT",
+      "illumination": 8.01
+    },
+    {
+      "progress": 9,
+      "sourceFrame": 1208,
+      "sourceTime": "20 Feb 2026 07:00 UT",
+      "illumination": 9.05
+    },
+    {
+      "progress": 10,
+      "sourceFrame": 1211,
+      "sourceTime": "20 Feb 2026 10:00 UT",
+      "illumination": 9.87
+    },
+    {
+      "progress": 11,
+      "sourceFrame": 1215,
+      "sourceTime": "20 Feb 2026 14:00 UT",
+      "illumination": 11.01
+    },
+    {
+      "progress": 12,
+      "sourceFrame": 1218,
+      "sourceTime": "20 Feb 2026 17:00 UT",
+      "illumination": 11.91
+    },
+    {
+      "progress": 13,
+      "sourceFrame": 1222,
+      "sourceTime": "20 Feb 2026 21:00 UT",
+      "illumination": 13.15
+    },
+    {
+      "progress": 14,
+      "sourceFrame": 1225,
+      "sourceTime": "21 Feb 2026 00:00 UT",
+      "illumination": 14.12
+    },
+    {
+      "progress": 15,
+      "sourceFrame": 1228,
+      "sourceTime": "21 Feb 2026 03:00 UT",
+      "illumination": 15.12
+    },
+    {
+      "progress": 16,
+      "sourceFrame": 1231,
+      "sourceTime": "21 Feb 2026 06:00 UT",
+      "illumination": 16.14
+    },
+    {
+      "progress": 17,
+      "sourceFrame": 1233,
+      "sourceTime": "21 Feb 2026 08:00 UT",
+      "illumination": 16.84
+    },
+    {
+      "progress": 18,
+      "sourceFrame": 1236,
+      "sourceTime": "21 Feb 2026 11:00 UT",
+      "illumination": 17.92
+    },
+    {
+      "progress": 19,
+      "sourceFrame": 1239,
+      "sourceTime": "21 Feb 2026 14:00 UT",
+      "illumination": 19.02
+    },
+    {
+      "progress": 20,
+      "sourceFrame": 1242,
+      "sourceTime": "21 Feb 2026 17:00 UT",
+      "illumination": 20.14
+    },
+    {
+      "progress": 21,
+      "sourceFrame": 1244,
+      "sourceTime": "21 Feb 2026 19:00 UT",
+      "illumination": 20.91
+    },
+    {
+      "progress": 22,
+      "sourceFrame": 1247,
+      "sourceTime": "21 Feb 2026 22:00 UT",
+      "illumination": 22.08
+    },
+    {
+      "progress": 23,
+      "sourceFrame": 1249,
+      "sourceTime": "22 Feb 2026 00:00 UT",
+      "illumination": 22.87
+    },
+    {
+      "progress": 24,
+      "sourceFrame": 1252,
+      "sourceTime": "22 Feb 2026 03:00 UT",
+      "illumination": 24.07
+    },
+    {
+      "progress": 25,
+      "sourceFrame": 1254,
+      "sourceTime": "22 Feb 2026 05:00 UT",
+      "illumination": 24.89
+    },
+    {
+      "progress": 26,
+      "sourceFrame": 1257,
+      "sourceTime": "22 Feb 2026 08:00 UT",
+      "illumination": 26.13
+    },
+    {
+      "progress": 27,
+      "sourceFrame": 1259,
+      "sourceTime": "22 Feb 2026 10:00 UT",
+      "illumination": 26.97
+    },
+    {
+      "progress": 28,
+      "sourceFrame": 1261,
+      "sourceTime": "22 Feb 2026 12:00 UT",
+      "illumination": 27.82
+    },
+    {
+      "progress": 29,
+      "sourceFrame": 1264,
+      "sourceTime": "22 Feb 2026 15:00 UT",
+      "illumination": 29.1
+    },
+    {
+      "progress": 30,
+      "sourceFrame": 1266,
+      "sourceTime": "22 Feb 2026 17:00 UT",
+      "illumination": 29.97
+    },
+    {
+      "progress": 31,
+      "sourceFrame": 1268,
+      "sourceTime": "22 Feb 2026 19:00 UT",
+      "illumination": 30.85
+    },
+    {
+      "progress": 32,
+      "sourceFrame": 1271,
+      "sourceTime": "22 Feb 2026 22:00 UT",
+      "illumination": 32.17
+    },
+    {
+      "progress": 33,
+      "sourceFrame": 1273,
+      "sourceTime": "23 Feb 2026 00:00 UT",
+      "illumination": 33.07
+    },
+    {
+      "progress": 34,
+      "sourceFrame": 1275,
+      "sourceTime": "23 Feb 2026 02:00 UT",
+      "illumination": 33.97
+    },
+    {
+      "progress": 35,
+      "sourceFrame": 1277,
+      "sourceTime": "23 Feb 2026 04:00 UT",
+      "illumination": 34.87
+    },
+    {
+      "progress": 36,
+      "sourceFrame": 1279,
+      "sourceTime": "23 Feb 2026 06:00 UT",
+      "illumination": 35.78
+    },
+    {
+      "progress": 37,
+      "sourceFrame": 1282,
+      "sourceTime": "23 Feb 2026 09:00 UT",
+      "illumination": 37.16
+    },
+    {
+      "progress": 38,
+      "sourceFrame": 1284,
+      "sourceTime": "23 Feb 2026 11:00 UT",
+      "illumination": 38.08
+    },
+    {
+      "progress": 39,
+      "sourceFrame": 1286,
+      "sourceTime": "23 Feb 2026 13:00 UT",
+      "illumination": 39.01
+    },
+    {
+      "progress": 40,
+      "sourceFrame": 1288,
+      "sourceTime": "23 Feb 2026 15:00 UT",
+      "illumination": 39.95
+    },
+    {
+      "progress": 41,
+      "sourceFrame": 1290,
+      "sourceTime": "23 Feb 2026 17:00 UT",
+      "illumination": 40.88
+    },
+    {
+      "progress": 42,
+      "sourceFrame": 1292,
+      "sourceTime": "23 Feb 2026 19:00 UT",
+      "illumination": 41.82
+    },
+    {
+      "progress": 43,
+      "sourceFrame": 1294,
+      "sourceTime": "23 Feb 2026 21:00 UT",
+      "illumination": 42.77
+    },
+    {
+      "progress": 44,
+      "sourceFrame": 1297,
+      "sourceTime": "24 Feb 2026 00:00 UT",
+      "illumination": 44.19
+    },
+    {
+      "progress": 45,
+      "sourceFrame": 1299,
+      "sourceTime": "24 Feb 2026 02:00 UT",
+      "illumination": 45.14
+    },
+    {
+      "progress": 46,
+      "sourceFrame": 1301,
+      "sourceTime": "24 Feb 2026 04:00 UT",
+      "illumination": 46.09
+    },
+    {
+      "progress": 47,
+      "sourceFrame": 1303,
+      "sourceTime": "24 Feb 2026 06:00 UT",
+      "illumination": 47.04
+    },
+    {
+      "progress": 48,
+      "sourceFrame": 1305,
+      "sourceTime": "24 Feb 2026 08:00 UT",
+      "illumination": 47.99
+    },
+    {
+      "progress": 49,
+      "sourceFrame": 1307,
+      "sourceTime": "24 Feb 2026 10:00 UT",
+      "illumination": 48.95
+    },
+    {
+      "progress": 50,
+      "sourceFrame": 1309,
+      "sourceTime": "24 Feb 2026 12:00 UT",
+      "illumination": 49.91
+    },
+    {
+      "progress": 51,
+      "sourceFrame": 1311,
+      "sourceTime": "24 Feb 2026 14:00 UT",
+      "illumination": 50.86
+    },
+    {
+      "progress": 52,
+      "sourceFrame": 1313,
+      "sourceTime": "24 Feb 2026 16:00 UT",
+      "illumination": 51.82
+    },
+    {
+      "progress": 53,
+      "sourceFrame": 1315,
+      "sourceTime": "24 Feb 2026 18:00 UT",
+      "illumination": 52.77
+    },
+    {
+      "progress": 54,
+      "sourceFrame": 1318,
+      "sourceTime": "24 Feb 2026 21:00 UT",
+      "illumination": 54.2
+    },
+    {
+      "progress": 55,
+      "sourceFrame": 1320,
+      "sourceTime": "24 Feb 2026 23:00 UT",
+      "illumination": 55.15
+    },
+    {
+      "progress": 56,
+      "sourceFrame": 1322,
+      "sourceTime": "25 Feb 2026 01:00 UT",
+      "illumination": 56.1
+    },
+    {
+      "progress": 57,
+      "sourceFrame": 1324,
+      "sourceTime": "25 Feb 2026 03:00 UT",
+      "illumination": 57.05
+    },
+    {
+      "progress": 58,
+      "sourceFrame": 1326,
+      "sourceTime": "25 Feb 2026 05:00 UT",
+      "illumination": 57.99
+    },
+    {
+      "progress": 59,
+      "sourceFrame": 1328,
+      "sourceTime": "25 Feb 2026 07:00 UT",
+      "illumination": 58.94
+    },
+    {
+      "progress": 60,
+      "sourceFrame": 1330,
+      "sourceTime": "25 Feb 2026 09:00 UT",
+      "illumination": 59.87
+    },
+    {
+      "progress": 61,
+      "sourceFrame": 1332,
+      "sourceTime": "25 Feb 2026 11:00 UT",
+      "illumination": 60.81
+    },
+    {
+      "progress": 62,
+      "sourceFrame": 1335,
+      "sourceTime": "25 Feb 2026 14:00 UT",
+      "illumination": 62.2
+    },
+    {
+      "progress": 63,
+      "sourceFrame": 1337,
+      "sourceTime": "25 Feb 2026 16:00 UT",
+      "illumination": 63.13
+    },
+    {
+      "progress": 64,
+      "sourceFrame": 1339,
+      "sourceTime": "25 Feb 2026 18:00 UT",
+      "illumination": 64.05
+    },
+    {
+      "progress": 65,
+      "sourceFrame": 1341,
+      "sourceTime": "25 Feb 2026 20:00 UT",
+      "illumination": 64.96
+    },
+    {
+      "progress": 66,
+      "sourceFrame": 1343,
+      "sourceTime": "25 Feb 2026 22:00 UT",
+      "illumination": 65.87
+    },
+    {
+      "progress": 67,
+      "sourceFrame": 1346,
+      "sourceTime": "26 Feb 2026 01:00 UT",
+      "illumination": 67.22
+    },
+    {
+      "progress": 68,
+      "sourceFrame": 1348,
+      "sourceTime": "26 Feb 2026 03:00 UT",
+      "illumination": 68.11
+    },
+    {
+      "progress": 69,
+      "sourceFrame": 1350,
+      "sourceTime": "26 Feb 2026 05:00 UT",
+      "illumination": 69
+    },
+    {
+      "progress": 70,
+      "sourceFrame": 1352,
+      "sourceTime": "26 Feb 2026 07:00 UT",
+      "illumination": 69.88
+    },
+    {
+      "progress": 71,
+      "sourceFrame": 1355,
+      "sourceTime": "26 Feb 2026 10:00 UT",
+      "illumination": 71.18
+    },
+    {
+      "progress": 72,
+      "sourceFrame": 1357,
+      "sourceTime": "26 Feb 2026 12:00 UT",
+      "illumination": 72.04
+    },
+    {
+      "progress": 73,
+      "sourceFrame": 1359,
+      "sourceTime": "26 Feb 2026 14:00 UT",
+      "illumination": 72.9
+    },
+    {
+      "progress": 74,
+      "sourceFrame": 1362,
+      "sourceTime": "26 Feb 2026 17:00 UT",
+      "illumination": 74.16
+    },
+    {
+      "progress": 75,
+      "sourceFrame": 1364,
+      "sourceTime": "26 Feb 2026 19:00 UT",
+      "illumination": 74.99
+    },
+    {
+      "progress": 76,
+      "sourceFrame": 1366,
+      "sourceTime": "26 Feb 2026 21:00 UT",
+      "illumination": 75.81
+    },
+    {
+      "progress": 77,
+      "sourceFrame": 1369,
+      "sourceTime": "27 Feb 2026 00:00 UT",
+      "illumination": 77.02
+    },
+    {
+      "progress": 78,
+      "sourceFrame": 1371,
+      "sourceTime": "27 Feb 2026 02:00 UT",
+      "illumination": 77.81
+    },
+    {
+      "progress": 79,
+      "sourceFrame": 1374,
+      "sourceTime": "27 Feb 2026 05:00 UT",
+      "illumination": 78.99
+    },
+    {
+      "progress": 80,
+      "sourceFrame": 1377,
+      "sourceTime": "27 Feb 2026 08:00 UT",
+      "illumination": 80.14
+    },
+    {
+      "progress": 81,
+      "sourceFrame": 1379,
+      "sourceTime": "27 Feb 2026 10:00 UT",
+      "illumination": 80.89
+    },
+    {
+      "progress": 82,
+      "sourceFrame": 1382,
+      "sourceTime": "27 Feb 2026 13:00 UT",
+      "illumination": 81.99
+    },
+    {
+      "progress": 83,
+      "sourceFrame": 1385,
+      "sourceTime": "27 Feb 2026 16:00 UT",
+      "illumination": 83.07
+    },
+    {
+      "progress": 84,
+      "sourceFrame": 1388,
+      "sourceTime": "27 Feb 2026 19:00 UT",
+      "illumination": 84.13
+    },
+    {
+      "progress": 85,
+      "sourceFrame": 1391,
+      "sourceTime": "27 Feb 2026 22:00 UT",
+      "illumination": 85.15
+    },
+    {
+      "progress": 86,
+      "sourceFrame": 1394,
+      "sourceTime": "28 Feb 2026 01:00 UT",
+      "illumination": 86.14
+    },
+    {
+      "progress": 87,
+      "sourceFrame": 1397,
+      "sourceTime": "28 Feb 2026 04:00 UT",
+      "illumination": 87.11
+    },
+    {
+      "progress": 88,
+      "sourceFrame": 1400,
+      "sourceTime": "28 Feb 2026 07:00 UT",
+      "illumination": 88.04
+    },
+    {
+      "progress": 89,
+      "sourceFrame": 1403,
+      "sourceTime": "28 Feb 2026 10:00 UT",
+      "illumination": 88.94
+    },
+    {
+      "progress": 90,
+      "sourceFrame": 1407,
+      "sourceTime": "28 Feb 2026 14:00 UT",
+      "illumination": 90.1
+    },
+    {
+      "progress": 91,
+      "sourceFrame": 1410,
+      "sourceTime": "28 Feb 2026 17:00 UT",
+      "illumination": 90.92
+    },
+    {
+      "progress": 92,
+      "sourceFrame": 1414,
+      "sourceTime": "28 Feb 2026 21:00 UT",
+      "illumination": 91.97
+    },
+    {
+      "progress": 93,
+      "sourceFrame": 1418,
+      "sourceTime": "01 Mar 2026 01:00 UT",
+      "illumination": 92.96
+    },
+    {
+      "progress": 94,
+      "sourceFrame": 1423,
+      "sourceTime": "01 Mar 2026 06:00 UT",
+      "illumination": 94.11
+    },
+    {
+      "progress": 95,
+      "sourceFrame": 1427,
+      "sourceTime": "01 Mar 2026 10:00 UT",
+      "illumination": 94.95
+    },
+    {
+      "progress": 96,
+      "sourceFrame": 1432,
+      "sourceTime": "01 Mar 2026 15:00 UT",
+      "illumination": 95.92
+    },
+    {
+      "progress": 97,
+      "sourceFrame": 1438,
+      "sourceTime": "01 Mar 2026 21:00 UT",
+      "illumination": 96.95
+    },
+    {
+      "progress": 98,
+      "sourceFrame": 1445,
+      "sourceTime": "02 Mar 2026 04:00 UT",
+      "illumination": 97.96
+    },
+    {
+      "progress": 99,
+      "sourceFrame": 1454,
+      "sourceTime": "02 Mar 2026 13:00 UT",
+      "illumination": 98.96
+    },
+    {
+      "progress": 100,
+      "sourceFrame": 1476,
+      "sourceTime": "03 Mar 2026 11:00 UT",
+      "illumination": 100
+    }
+  ]
+}
