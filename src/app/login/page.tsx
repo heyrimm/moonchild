@@ -1,4 +1,6 @@
 import { MoonDisc } from "@/components/MoonDisc";
+import { IS_DEV } from "@/lib/dev";
+import { devLogin } from "@/lib/dev-actions";
 import { LoginForm } from "./LoginForm";
 
 export default function LoginPage() {
@@ -17,6 +19,17 @@ export default function LoginPage() {
       <p className="text-balance text-center text-xs text-moon-grey">
         비밀번호는 없어. 이메일로 온 링크만 누르면 들어와져.
       </p>
+
+      {IS_DEV && (
+        <form action={devLogin}>
+          <button
+            type="submit"
+            className="w-full rounded-lg border border-dashed border-moon-grey/40 px-4 py-2.5 text-xs text-moon-grey transition hover:text-text-soft"
+          >
+            [dev] 테스트 계정으로 바로 들어가기
+          </button>
+        </form>
+      )}
     </main>
   );
 }

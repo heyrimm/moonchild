@@ -135,6 +135,7 @@ export type Database = {
       };
       birth_info: {
         Row: {
+          user_id: string;
           birth_date: string;
           birth_time: string | null;
           calendar_type: "solar" | "lunar";

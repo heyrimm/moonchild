@@ -2,6 +2,8 @@ import Link from "next/link";
 import { requireBreakup } from "@/lib/auth";
 import { daysSince, formatDDay } from "@/lib/moon";
 import { copy } from "@/lib/copy";
+import { IS_DEV } from "@/lib/dev";
+import { devResetOnboarding } from "@/lib/dev-actions";
 import { TopBar } from "@/components/TopBar";
 import { MoonDisc } from "@/components/MoonDisc";
 import { RecoveryForm } from "./RecoveryForm";
@@ -31,6 +33,20 @@ export default async function SettingsPage() {
         <p className="mb-6 text-sm text-moon-grey">{copy.settings.intro}</p>
 
         <RecoveryForm current={expectedDays} />
+
+        {IS_DEV && (
+          <form
+            action={devResetOnboarding}
+            className="mt-10 border-t border-moon-grey/15 pt-6"
+          >
+            <button
+              type="submit"
+              className="rounded-lg border border-dashed border-moon-grey/40 px-4 py-2.5 text-xs text-moon-grey transition hover:text-ember"
+            >
+              [dev] 이별 정보 리셋하고 온보딩 다시
+            </button>
+          </form>
+        )}
       </main>
     </div>
   );
