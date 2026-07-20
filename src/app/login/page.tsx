@@ -62,8 +62,8 @@ export default async function LoginPage({
 
       {IS_DEV && sp.dev === "setup" && (
         <p className="text-balance text-center text-xs text-ember">
-          [dev] 테스트 계정을 먼저 만들어 줘 — .env.local에 DEV_LOGIN_EMAIL /
-          DEV_LOGIN_PASSWORD를 넣고 Supabase에 그 유저를 추가.
+          [dev] .env.local에 SUPABASE_SERVICE_ROLE_KEY를 넣어 줘 (Supabase 설정
+          &gt; API &gt; service_role). 그러면 테스트 계정이 자동 생성돼 바로 들어와져.
         </p>
       )}
       {IS_DEV && sp.dev === "failed" && (
