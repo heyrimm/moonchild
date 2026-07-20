@@ -17,7 +17,7 @@ export async function requireBreakup() {
 
   const { data: breakup } = await supabase
     .from("breakups")
-    .select("breakup_date")
+    .select("breakup_date, expected_recovery_days")
     .maybeSingle();
 
   if (!breakup) redirect("/onboarding");

@@ -9,6 +9,8 @@ import { SafetyFooter } from "@/components/SafetyFooter";
 export default async function HomePage() {
   const { breakup } = await requireBreakup();
   const dDay = daysSince(breakup.breakup_date);
+  const expectedDays = breakup.expected_recovery_days;
+  const pastExpected = expectedDays != null && dDay > expectedDays;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -16,11 +18,14 @@ export default async function HomePage() {
 
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-6 py-10">
         <div className="flex flex-col items-center py-6 text-center">
-          <MoonDisc dDay={dDay} size={220} />
+          <MoonDisc dDay={dDay} size={220} expectedDays={expectedDays} />
           <h1 className="mt-6 font-headline text-[15vw] leading-[0.95] text-text-soft sm:text-[72px]">
             {copy.home.hero}
           </h1>
           <p className="mt-2 text-sm text-moon-grey">{formatDDay(dDay)}</p>
+          {pastExpected && (
+            <p className="mt-1 text-xs text-moon-grey">{copy.home.overrun}</p>
+          )}
         </div>
 
         <ul className="mt-8 flex flex-col gap-3">

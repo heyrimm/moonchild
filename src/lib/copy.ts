@@ -5,6 +5,7 @@ export const copy = {
   home: {
     hero: "오늘도, 달",
     intro: "같은 단계에 있는 사람들끼리만 모이는 방. 방마다 댓글 규칙이 달라.",
+    overrun: "생각보다 오래 걸려도 괜찮아. 달은 재촉 안 해.",
   },
 
   onboarding: {
@@ -12,8 +13,12 @@ export const copy = {
     emailLabel: "메일 주소만 있으면 돼. 이름은 안 물어봐.",
     magicLinkSent: "메일함에 방금 편지 하나 보냈어. 링크를 누르면 들어와져.",
     breakupDateHero: "그날이 언제야?",
-    breakupDateSub: "오늘부터 세어볼게.",
+    breakupDateSub: "이 날짜부터 하루하루 세어줄게. 글에도 D+n이 붙어.",
+    breakupDateLabel: "이별한 날",
     breakupDateUnsure: "정확하지 않아도 돼. 대충이면 충분해.",
+    recoveryLabel: "이 마음, 얼마나 걸릴 것 같아?",
+    recoverySub: "정답은 없어. 달이 그 속도에 맞춰 찰 거야. 나중에 바꿔도 돼.",
+    recoveryUnsure: "모르겠으면 비워둬도 돼.",
     submit: "여기 두고 갈게",
   },
 

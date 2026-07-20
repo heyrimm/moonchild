@@ -29,14 +29,17 @@ export type Database = {
         Row: {
           id: string;
           breakup_date: string;
+          expected_recovery_days: number | null;
           created_at: string;
           updated_at: string;
         };
         Insert: {
           breakup_date: string;
+          expected_recovery_days?: number | null;
         };
         Update: {
           breakup_date?: string;
+          expected_recovery_days?: number | null;
         };
         Relationships: [];
       };
